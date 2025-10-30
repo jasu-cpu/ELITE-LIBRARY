@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Elite Library Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script>
+    </head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">ELITE LIBRARY</div>
+        <nav>
+            <a href="#home" data-target="home-section" class="nav-link active">Home</a>
+            <a href="#books" data-target="books-section" class="nav-link">Available Books</a>
+            <a href="#add" data-target="add-book-section" class="nav-link">Add Book</a>
+            <a href="#about" data-target="about-section" class="nav-link">About Us</a>
+        </nav>
+    </header>
+
+    <main id="app-container">
+        
+        <section id="home-section" class="page-section active">
+            <div class="hero-content">
+                <h1>Welcome to the Digital Stacks!</h1>
+                <p>Manage your resources efficiently and discover a world of knowledge.</p>
+                <button class="cta-button" onclick="goToSection('books-section')">Explore Books Now</button>
+            </div>
+        </section>
+
+        <section id="books-section" class="page-section hidden">
+            <div class="section-header">
+                <h2>Available CSE Books List</h2>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search by Book Title..." autocomplete="off">
+                    <ul id="suggestionsBox" class="suggestions"></ul>
+                </div>
+            </div>
+            
+            <div class="book-list-grid" id="bookList">
+                </div>
+            
+        </section>
+
+        <section id="add-book-section" class="page-section hidden">
+            <div class="about-content">
+                <h2>Add a New Book to the Library</h2>
+                <p>Fill out the form below to catalog a new resource. The new book will be marked as 'Available'.</p>
+
+                <form id="addBookForm" class="add-book-form">
+                    <div class="form-group">
+                        <label for="bookTitle">Title:</label>
+                        <input type="text" id="bookTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAuthor">Author:</label>
+                        <input type="text" id="bookAuthor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookYear">Year (4 digits):</label>
+                        <input type="number" id="bookYear" min="1000" max="2099" required>
+                    </div>
+                    <button type="submit" class="cta-button">Add Book to Inventory</button>
+                    <p id="addBookMessage" class="form-message"></p>
+                </form>
+            </div>
+        </section>
+        <section id="about-section" class="page-section hidden">
+            <div class="about-content">
+                <h2>Our Mission</h2>
+                <p>To provide seamless access to educational resources and foster a culture of reading and research. This sample system demonstrates a modern, efficient interface for library management.</p>
+                <div class="stats-card">
+                    <h3>System Stats</h3>
+                    <p>Total Books: <span id="stat-total-books">20+</span></p>
+                    <p>Registered Users: <span id="stat-users">500+</span></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        &copy; 2025 Elite Library Management. Designed for VS Code Demo.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
